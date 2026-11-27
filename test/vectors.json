@@ -1,0 +1,290 @@
+[
+  {
+    "frame": "0000112233445566778899aabbccddeeff",
+    "ciphertext": "8ea2b7ca516745bfeafc49904b496089"
+  },
+  {
+    "frame": "0000000000000000000000000000000000",
+    "ciphertext": "f29000b62a499fd0a9f39a6add2e7780"
+  },
+  {
+    "frame": "00ffffffffffffffffffffffffffffffff",
+    "ciphertext": "e999e41d4ca770da5387117b5d8f57ee"
+  },
+  {
+    "frame": "00000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "5a6e045708fb7196f02e553d02c3a692"
+  },
+  {
+    "frame": "00c4b771095f16b197a1edf8423a513cd1",
+    "ciphertext": "9b720c35495558330c48a2c35dbed128"
+  },
+  {
+    "frame": "00a65f644d1718838a924d7ed69bd8ab25",
+    "ciphertext": "6c82bc825619626f10a4601500dc5a50"
+  },
+  {
+    "frame": "001956bc2a25c8a748fa84c164aa7dbb3c",
+    "ciphertext": "9039a6568c657126aeceea69aad631f2"
+  },
+  {
+    "frame": "00f252e4f360e75cf1e4789e44d1baa9ec",
+    "ciphertext": "80b05babc917e0de3d207a6a8780c5b1"
+  },
+  {
+    "frame": "00bf942716016fc1cb3d49662909c8e976",
+    "ciphertext": "cee82708bd8ad6ba48ef0db27e137bc1"
+  },
+  {
+    "frame": "0100112233445566778899aabbccddeeff",
+    "ciphertext": "6f4c30c4282d3f501e82de570fdcbf25"
+  },
+  {
+    "frame": "0100000000000000000000000000000000",
+    "ciphertext": "f34744ebcd337f209c19e3ac13d82dec"
+  },
+  {
+    "frame": "01ffffffffffffffffffffffffffffffff",
+    "ciphertext": "50f756cb878ec008b813402ad1825a08"
+  },
+  {
+    "frame": "01000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "a00f1ede67c6f803526f2e3c4ea929bc"
+  },
+  {
+    "frame": "01969dbd0835d2d6f46302d5ea8c14ec29",
+    "ciphertext": "89f7beb8c680b96895005c2345f01437"
+  },
+  {
+    "frame": "011ce9d3be9f2c3a34034d730afe759595",
+    "ciphertext": "00f109ee30d59181f2134f2a85298993"
+  },
+  {
+    "frame": "013bc372fe19c2cdbdf9f53ca63c1a797d",
+    "ciphertext": "62469b8d4f867d05f36c88938ba10f02"
+  },
+  {
+    "frame": "01f7e19426dfb49db71a9fabb651f89fcc",
+    "ciphertext": "95a8a2563db4bc301a4547a50fa41d68"
+  },
+  {
+    "frame": "0195bf21d9dad4270739fefa0d818b4872",
+    "ciphertext": "001ef5e8f6326c1afee76496076b8340"
+  },
+  {
+    "frame": "0200112233445566778899aabbccddeeff",
+    "ciphertext": "4811ffb92ad29ae96c1ef29e08e4d34f"
+  },
+  {
+    "frame": "0200000000000000000000000000000000",
+    "ciphertext": "66e4d382e00325db4a74890c5198bc15"
+  },
+  {
+    "frame": "02ffffffffffffffffffffffffffffffff",
+    "ciphertext": "3850456eb4be3c23dc850b0a5e22ec9d"
+  },
+  {
+    "frame": "02000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "d05d67e003c8a374a589ef3596f3a1a4"
+  },
+  {
+    "frame": "021edda4dde66e4def098748847e1d4ce1",
+    "ciphertext": "45219a1b1e3340c90f67820d98b58241"
+  },
+  {
+    "frame": "0254d9af933e8e2cbc7cd062a5722ffcf9",
+    "ciphertext": "0e4018bcb67838e85f5b34c0998a863a"
+  },
+  {
+    "frame": "02709a98adef7c9b8b8dd377bf19de3046",
+    "ciphertext": "d2b6ca4a3a527926538b709db85cd09f"
+  },
+  {
+    "frame": "02e9e06c79f4555ab2b713d2080191ad86",
+    "ciphertext": "a114aaef5ddbe705007ebba600c91f21"
+  },
+  {
+    "frame": "024e0a0508c119c979e13028c95824bf3d",
+    "ciphertext": "28f247c6e32aa286f70067358af3004c"
+  },
+  {
+    "frame": "0300112233445566778899aabbccddeeff",
+    "ciphertext": "4e79997ea1636fc99132fbe491dcc239"
+  },
+  {
+    "frame": "0300000000000000000000000000000000",
+    "ciphertext": "79360fe3bdfe0c08397ce765006daf36"
+  },
+  {
+    "frame": "03ffffffffffffffffffffffffffffffff",
+    "ciphertext": "c084a6bdea6e8900a1607b6497bb7037"
+  },
+  {
+    "frame": "03000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "34da216db0a9133c1388af340213e38c"
+  },
+  {
+    "frame": "038fe13dc971e2e282d80d422bc7797e62",
+    "ciphertext": "a69674b30d1451ff238a670af17f7504"
+  },
+  {
+    "frame": "03e0f645f013c8874049677ed3d0d473e9",
+    "ciphertext": "967589c5c590a4b75ba228c7272aca1f"
+  },
+  {
+    "frame": "038a01a027a83a6b463ba00db73497b468",
+    "ciphertext": "107fd1b629482b0b88f17bd9a4be8331"
+  },
+  {
+    "frame": "035de3f582c0113923fd403375fecd6ba0",
+    "ciphertext": "206209e91340aadc9fbab6330d3ab3a9"
+  },
+  {
+    "frame": "03939447e4d4ac513c84067448d59f3cc5",
+    "ciphertext": "014e873624ddc808a3aca567871038d5"
+  },
+  {
+    "frame": "0400112233445566778899aabbccddeeff",
+    "ciphertext": "21c5035be239d67e709becd0eaee4e9a"
+  },
+  {
+    "frame": "0400000000000000000000000000000000",
+    "ciphertext": "602d846ebd4a5431ba226be76d0bfc15"
+  },
+  {
+    "frame": "04ffffffffffffffffffffffffffffffff",
+    "ciphertext": "21db20619738f7d1942796ad8ad53135"
+  },
+  {
+    "frame": "04000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "4a7a745f955dd24cff416b81d1d54c58"
+  },
+  {
+    "frame": "048b9b63fc54c25d82438add86ff045d1b",
+    "ciphertext": "e5c34c36f290397b41587be466e50e02"
+  },
+  {
+    "frame": "04a8c8d7aa84972fb4f72aa2e2f4e539ac",
+    "ciphertext": "f8845b58ec85a0e2aba8f59095038ffd"
+  },
+  {
+    "frame": "048fa1364433e3a018311cf9dc23bb4f23",
+    "ciphertext": "58769915733641c0099f1d70773a34e6"
+  },
+  {
+    "frame": "0458264c50c3b2aaad6db16314d7d8bd7c",
+    "ciphertext": "f6287bfb15d61bf4de65a6d43c77aa56"
+  },
+  {
+    "frame": "042bea142bf33e399351c13a158bb03612",
+    "ciphertext": "a78b982da2426126cfc93b391466da58"
+  },
+  {
+    "frame": "0500112233445566778899aabbccddeeff",
+    "ciphertext": "62c1535431e3420cdcf7e59c8a0bb315"
+  },
+  {
+    "frame": "0500000000000000000000000000000000",
+    "ciphertext": "5f0fa72c61198077ce44ee31793c0a4c"
+  },
+  {
+    "frame": "05ffffffffffffffffffffffffffffffff",
+    "ciphertext": "6b21d4b585bb02ed14e270165e59c9f8"
+  },
+  {
+    "frame": "05000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "9fd42b08b25da66f1d6359fdb06fc74b"
+  },
+  {
+    "frame": "05988d4c06df2b48ddcdafb4aba1c7dbd6",
+    "ciphertext": "bab9514027d74c839b1a97212ab0a219"
+  },
+  {
+    "frame": "05bcfb8099c60173b301f06b0a699184d2",
+    "ciphertext": "bef6ab8f7971cd59abffff34630e3d8d"
+  },
+  {
+    "frame": "051343f74bbc3e1138aa020b47a8caff54",
+    "ciphertext": "8eb8c7aebdd1c2d8875c1b12613eb73f"
+  },
+  {
+    "frame": "0512929f7135991c9f96ece140f6c4983e",
+    "ciphertext": "7b0d2b5baadb6d1be444b886b1696ced"
+  },
+  {
+    "frame": "05b0b31103dc97c4179c3da89b0df30950",
+    "ciphertext": "c5cd1e85e90e11ad11848dc7755e7386"
+  },
+  {
+    "frame": "0600112233445566778899aabbccddeeff",
+    "ciphertext": "e98692f81f830413bb0ceb28ff61ba04"
+  },
+  {
+    "frame": "0600000000000000000000000000000000",
+    "ciphertext": "715db137fc7723afc5dd32edadf01164"
+  },
+  {
+    "frame": "06ffffffffffffffffffffffffffffffff",
+    "ciphertext": "14a48549368fee5080ed0a7a8466922d"
+  },
+  {
+    "frame": "06000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "19c672e408f2242a7ce0e46f1b8acbf0"
+  },
+  {
+    "frame": "060929961c930e22c42f161fc601a9ca7c",
+    "ciphertext": "ebbec5993ba6f672a110457108b37bc8"
+  },
+  {
+    "frame": "0647a475f71a6dd9c1d23bb7c70c7f1a88",
+    "ciphertext": "ab013e7cf8769b97a9ada4a25cb1536a"
+  },
+  {
+    "frame": "0677c1bd8357bb13786a2041cbf62f37b2",
+    "ciphertext": "d4f0a3a078f938d50c151e2e5fa5de40"
+  },
+  {
+    "frame": "06e9e2e34bd6de282c1fc9276d9c26333a",
+    "ciphertext": "3ec7430313492532199e4971408b7963"
+  },
+  {
+    "frame": "060dd8ade09fe69eddbea6c14115e98c19",
+    "ciphertext": "aedc03b91c68ff70a74194dca086ee32"
+  },
+  {
+    "frame": "0700112233445566778899aabbccddeeff",
+    "ciphertext": "d12674fe76e29dfa7ac7a3471034554b"
+  },
+  {
+    "frame": "0700000000000000000000000000000000",
+    "ciphertext": "2551f39e79db0a5d9b10080d9d15b85e"
+  },
+  {
+    "frame": "07ffffffffffffffffffffffffffffffff",
+    "ciphertext": "0c9f1b7a469cf7a3ddf0cd2f65ba7477"
+  },
+  {
+    "frame": "07000102030405060708090a0b0c0d0e0f",
+    "ciphertext": "06675b24836ed88ff1e956c5f46b4ba0"
+  },
+  {
+    "frame": "07609b5e196ce63f533c6d520a0d6573e8",
+    "ciphertext": "a08f89c815593cff4199113573d13b63"
+  },
+  {
+    "frame": "07268e54b1264815b61bb8e69cd0385a49",
+    "ciphertext": "1ae5bda5f30ae05aae6a3f070252a228"
+  },
+  {
+    "frame": "072287ab0aec8315975cab9c13211e1c2e",
+    "ciphertext": "8e458e210219d2779c60b5e053676b31"
+  },
+  {
+    "frame": "071b1402a8b209390eebf575bcb882908e",
+    "ciphertext": "b23d605a4520959fac1df776b3638954"
+  },
+  {
+    "frame": "07210debf806d3f438aaf16f920390f513",
+    "ciphertext": "3b8b9d34c3ec3ce6efde47f7c6edb7a8"
+  }
+]

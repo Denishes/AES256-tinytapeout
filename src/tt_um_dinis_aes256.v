@@ -1,6 +1,6 @@
 `default_nettype none
 
-module tt_um_dinis_chacha20_V2 (
+module tt_um_dinis_aes256 (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
     input  wire [7:0] uio_in,
@@ -19,9 +19,6 @@ module tt_um_dinis_chacha20_V2 (
 
     wire abort_cmd = uio_in[3];
     wire reset = !rst_n || !ena || abort_cmd;
-
-    localparam [95:0] NONCE = 96'h000000000000004A00000000;
-    localparam [31:0] COUNTER = 32'h00000001;
 
     // Same packed key constants as the FPGA top.v.
     function [255:0] key_lookup;
@@ -49,46 +46,28 @@ module tt_um_dinis_chacha20_V2 (
         end
     endfunction
 
-    function [31:0] le_word;
-        input [31:0] x;
-        begin
-            le_word = {x[7:0], x[15:8], x[23:16], x[31:24]};
-        end
-    endfunction
-
     wire [255:0] key = key_lookup(key_sel);
     wire [127:0] plaintext;
     wire [127:0] ciphertext;
     wire done;
 
-    // Preserve the Tiny Tapeout plaintext byte ordering.
-    genvar i;
-    generate
-        for (i = 0; i < 4; i = i + 1) begin : data_words
-            assign plaintext[127-32*i -:32] =
-                le_word(frame[127-32*i -:32]);
-        end
-    endgenerate
+    // First received plaintext byte is the most significant byte.
+    assign plaintext = frame;
 
-    chacha20_core core (
-        .clk      (clk),
-        .rst      (reset),
-        .start    (start),
-        .key      (key),
-        .nonce    (NONCE),
-        .counter  (COUNTER),
-        .data_in  (plaintext),
-        .data_out (ciphertext),
-        .done     (done)
+    AES_Encryption core (
+        .clk        (clk),
+        .rst        (reset),
+        .start      (start),
+        .key_in     (key),
+        .Data_in    (plaintext),
+        .cipher_out (ciphertext),
+        .done       (done)
     );
 
-    // Output bytes in little-endian order within each core word.
-    wire [6:0] output_bit =
-        7'd96 - {out_index[3:2], 5'b0}
-              + {2'b0, out_index[1:0], 3'b0};
-
+    // AES bytes are emitted in conventional hex order: MSB first.
+    wire [6:0] output_bit = 7'd127 - {out_index, 3'b000};
     assign uo_out = (ena && valid)
-                  ? ciphertext[output_bit +:8]
+                  ? ciphertext[output_bit -:8]
                   : 8'b0;
 
     // Inputs:  uio[0]=load, [1]=start, [2]=next, [3]=abort.

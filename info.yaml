@@ -1,15 +1,19 @@
 project:
-  title: "ChaCha20 1QR byte-interface baseline"
+  title: "AES-256 iterative GF S-box"
   author: "Dinis Santos"
   discord: ""
-  description: "Iterative 20-round ChaCha20, first 128 output bits, synchronous byte interface"
+  description: "AES-256, 14-cycle iterative core, eight preset keys, byte interface"
   language: "Verilog"
   clock_hz: 10000000
   tiles: "3x2"
-  top_module: "tt_um_dinis_chacha20_V2"
+  top_module: "tt_um_dinis_aes256"
   source_files:
-    - "tt_um_dinis_chacha20_V2.v"
-    - "chacha20_core.v"
+    - "tt_um_dinis_aes256.v"
+    - "AES_Encryption.v"
+    - "SubBytes.v"
+    - "Shift_Rows.v"
+    - "MixColumn.v"
+    - "Sbox.v"
 pinout:
   ui[0]: "data_in[0]"
   ui[1]: "data_in[1]"

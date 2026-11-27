@@ -1,58 +1,75 @@
-# ChaCha20 Tiny Tapeout SKY130 baseline
+# AES-256 Tiny Tapeout — iterative GF S-box
 
-Working RTL baseline using the existing 1QR/128-bit-output core, with a
-synchronous byte-wide Tiny Tapeout wrapper. See [protocol](docs/info.md) and
-[measured status](reports/STATUS.md).
+AES-256 encryption of a single 128-bit block, using Dinis Santos's supplied
+iterative datapath and composite-field S-box. One round per clock; round keys
+are generated one round ahead. Sixteen state S-boxes and four key-schedule
+S-boxes are reused across rounds.
 
-## Validation
+Top: `tt_um_dinis_aes256`. Core: `AES_Encryption` with `start` and `done` added.
+Core latency is 14 clock periods from acceptance to `done`; minimum initiation
+interval is 15. The synchronous byte wrapper exposes `VALID` 16 periods after
+an accepted external `START` (1.6 us at the requested 10 MHz clock).
 
-Run `python3 test/run.py` (Python 3.9+ and Icarus Verilog). The dependency-free
-suite checks 53 vectors and protocol/reset behaviour. For template Cocotb jobs,
-install `test/requirements.txt`, then run `make -C test`. That alternate harness
-is supplied for integration and was not run in the current environment.
+## Interface
 
-For exploratory SKY130 mapping:
+Keep the previous protocol: LOAD one key-selector byte (0..7), then 16 plaintext
+bytes; pulse START; wait for VALID; sample each output byte before a NEXT edge.
+All input and output bytes are in conventional hexadecimal order, MSB first.
+There is no nonce/counter or ChaCha little-endian word conversion.
+See [docs/info.md](docs/info.md) for the complete pin and transaction definition.
+
+The eight built-in keys are public test presets. This implements the AES block
+primitive, without padding, authentication or a message encryption mode.
+
+## Run tests
+
+Use Python with the dependencies from `test/requirements.txt`, plus Icarus Verilog.
+The cocotb executable must come from the intended Python environment. A copied
+virtual environment can contain paths pointing to its previous directory.
 
 ```sh
-python3 scripts/synth.py --liberty /absolute/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib
-python3 scripts/synth.py --top chacha20_core --liberty /absolute/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib
-python3 scripts/gate_test.py --liberty /absolute/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib
+python3 -m pip install -r test/requirements.txt
+python3 test/run.py
+make -C test clean
+make -C test WAVES=1
 ```
 
-## Apply to the official template
+The standalone runner checks all 256 S-box inputs, 130 arbitrary-key core
+vectors, exact core latency/II, reset at every round, and 72 wrapper vectors.
+The cocotb tests additionally exercise all preset keys, exact external latency,
+read pauses, busy-command rejection, buffered requests, and reset/abort/
+deselection at every processing phase. Expected AES values are independently
+checked with PyCryptodome. `test/vectors.json` is committed so gate-level and
+bundled cocotb environments do not need to import that package during simulation.
 
-This archive is an overlay, not a cloned GitHub repository. Network access to
-GitHub was unavailable during creation; official workflow files have not been
-invented or replaced. With network access, run:
+First known-answer transaction: selector `00`, plaintext
+`00112233445566778899aabbccddeeff`, ciphertext
+`8ea2b7ca516745bfeafc49904b496089`.
 
-```sh
-python3 scripts/setup_template.py ../ttsky-chacha20
-```
+Waveform: `test/sim_build/tb.fst` with Icarus/cocotb WAVES=1. The test workflow
+uploads FST/VCD and results.xml. Open FST at https://app.surfer-project.org/.
 
-This clones https://github.com/TinyTapeout/ttsky-verilog-template into a new
-folder, overlays this project, and retains its official GDS/docs workflows.
-Use your own GitHub repository as the remote before pushing. Alternatively,
-create a repository using GitHub's "Use this template" button and copy src/,
-test/, docs/, scripts/, info.yaml and the additional RTL workflow into it.
-Do not submit the example project or retain its example test as your validation.
+## Physical implementation
 
-`info.yaml` initially requests **4x2 (eight) tiles**, with a 10 MHz target.
-This is conservative routing headroom, NOT a verified passing allocation.
-After official GDS/precheck and gate-level tests pass, try 3x2, then 2x2;
-retain the smallest allocation that passes all timing/routing/signoff checks.
-One and two tiles are not credible allocations for this unchanged baseline
-based on the exploratory mapped cell area.
+The copied project's `3x2` allocation and 100 ns clock constraint are retained
+as an unverified starting point. Change `project.tiles` to `4x2` in `info.yaml`
+if that is the budget you want to test. Neither allocation is claimed to fit.
+The existing SKY130 GDS/precheck/gate-level/viewer workflows are retained.
 
-## Provenance and limits
+`make synth LIBERTY=/absolute/path/to/sky130_hd.lib` is an optional unconstrained
+cell-area estimate. It does not establish routed utilization or timing closure.
+Only physical implementation and its checks can confirm fit.
 
-The original chacha20_core.v is preserved from the supplied 1QR source. Only
-its text was copied; no architectural optimizations were made. New wrapper,
-tests and scripts are included. No license change is imposed on your original
-RTL; choose an appropriate project license before publishing it. Preserve the
-official template's license for its files.
+## Repository
 
-Only the first 16 bytes of each 64-byte ChaCha20 keystream block are used, as in
-the original core. This is not an authenticated-encryption implementation.
-SKY130 synthesis is exploratory: the library is from a local OpenROAD test
-fixture, not a pinned target-shuttle PDK, and ABC was run without a delay target.
-No post-route area, maximum clock, DRC/LVS pass, GDS or minimum tile count is claimed.
+The copied folder originally retained the ChaCha20-V2 remote. Check `git remote -v`
+and connect your separate AES repository before any push. No Git remotes or
+commits are changed by this adaptation.
+
+## Sources
+
+- Supplied AES_Encryption.v, SubBytes.v, Shift_Rows.v, MixColumn.v and Sbox.v.
+- AES_Encryption: request/completion handshake added; datapath/schedule retained.
+- Sbox: unused wires/helpers removed; all 256 outputs verified.
+- Key.v and DFF_128.v are not needed by this iterative architecture.
+- Reference library: https://www.pycryptodome.org/src/cipher/aes
